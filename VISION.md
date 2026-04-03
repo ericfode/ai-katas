@@ -380,14 +380,17 @@ exercises for the platform.
 
 ## Track Zero: The Onramp
 
-Before tracks, before concepts — the first 10 minutes.
+Before tracks, before concepts — the first 10 minutes. **Claude Code native.**
 
-1. **Install an AI coding tool** (any: Claude Code, Copilot, Cursor)
-2. **Run your first exercise**: `ai-katas start echo-hello`
-3. **See immediate feedback**: tests pass, score appears, next exercise unlocks
-4. **Choose your path**: which track interests you?
+1. **Clone the repo**: `git clone github.com/ericfode/ai-katas && cd ai-katas`
+2. **Open first exercise**: `cd exercises/track-zero/echo-hello`
+3. **Start Claude Code**: The directory's `CLAUDE.md` sets up the exercise context, briefs the learner, and guides them through their first AI-assisted task
+4. **See feedback**: `npm test` runs acceptance criteria. Session export enables scoring.
+5. **Choose your path**: `cd exercises/dictation/` or `cd exercises/verification/`
 
-No signup. No configuration. Clone the repo. Run the command. Start learning.
+No custom CLI. No signup. Each exercise directory IS the exercise — CLAUDE.md
+provides context, starter code provides the challenge, tests provide the grade,
+and the exported Claude Code session provides collaboration quality feedback.
 
 ---
 
@@ -493,12 +496,23 @@ similarity check). Community-contributed exercises inject diversity.
 
 ---
 
+## Decisions (Resolved)
+
+| Decision | Choice | Rationale |
+|----------|--------|-----------|
+| Starting language | **TypeScript** | Widest AI tool support, npm ecosystem |
+| Tool integration | **Claude Code native** | CLAUDE.md per exercise, session export for grading |
+| Onramp mechanism | **CLAUDE.md per directory** | No custom CLI needed. Exercise IS the directory. |
+| Session grading | **Claude Code conversation export** | Grader analyzes transcript for collaboration quality |
+| Launch scope | **3 tracks, ~20 exercises** | Dictation + Verification + Exploration, Layers 1-4 |
+| Exercise storage | **Monorepo, pre-committed** | `exercises/<track>/<slug>/` — versionable, forkable |
+| Target user | **Devs already using AI tools** | Know the basics, want structured leveling up |
+| Scoring | **Full scoring from day one** | Correctness + efficiency + autonomy + speed + quality |
+
 ## Open Questions
 
-| Question | Options | Lean |
-|----------|---------|------|
-| Starting language | Python, TypeScript, or multi-language | TypeScript (widest AI tool support) |
-| Tool integration | Claude Code first vs. tool-agnostic | Tool-agnostic core, Claude Code as reference integration |
-| Community model | Human mentors, peer review, AI-as-mentor | AI-as-first-pass-mentor, human mentors for advanced |
-| Business model | Fully open source, freemium, paid | Open source exercises, optional paid analytics/mentoring |
-| Name | AI Katas, or something else | TBD |
+| Question | Status |
+|----------|--------|
+| Community contribution flow | Deferred to post-launch |
+| Business model | Open source core, TBD on paid features |
+| Name | "AI Katas" working title |
